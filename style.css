@@ -97,8 +97,27 @@ h1, h2, h3 { font-weight: 900; text-wrap: balance; }
 /* Melts the day scene into the page sky, which turns to dusk in dark mode */
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(255, 244, 217, 0), var(--sky-bottom)); pointer-events: none; }
 .hero img { width: 100%; height: min(92svh, 56.25vw); min-height: 600px; object-fit: cover; object-position: 50% 12%; }
+/* Dark mode: the same garden at dusk, like the game's night look */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(#2A3266, #7A6A9E); mix-blend-mode: multiply; opacity: 0.7;
+  }
+  :root:not([data-theme="light"]) .hero h1,
+  :root:not([data-theme="light"]) .brand,
+  :root:not([data-theme="light"]) .top-links a { color: #F6F0FF; }
+  :root:not([data-theme="light"]) .hero p { color: #DDD5F0; }
+  :root:not([data-theme="light"]) .hero::after { background: linear-gradient(rgba(74, 63, 102, 0), var(--sky-bottom)); }
+}
+:root[data-theme="dark"] .hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(#2A3266, #7A6A9E); mix-blend-mode: multiply; opacity: 0.7;
+}
+:root[data-theme="dark"] .hero h1, :root[data-theme="dark"] .brand, :root[data-theme="dark"] .top-links a { color: #F6F0FF; }
+:root[data-theme="dark"] .hero p { color: #DDD5F0; }
+:root[data-theme="dark"] .hero::after { background: linear-gradient(rgba(74, 63, 102, 0), var(--sky-bottom)); }
 .hero-copy {
-  position: absolute; left: 0; right: 0; bottom: 10%; z-index: 1;
+  position: absolute; left: 0; right: 0; bottom: 10%; z-index: 2;
   max-width: 660px; margin: 0 auto; padding: 0 20px; text-align: center; color: #3B3350;
 }
 .hero h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 14px; }
