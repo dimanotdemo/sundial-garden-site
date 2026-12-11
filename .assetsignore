@@ -1,0 +1,9 @@
+.git/
+.git/**
+.gitignore
+.assetsignore
+wrangler.jsonc
+.wrangler/
+.impeccable/
+.DS_Store
+_*.html
